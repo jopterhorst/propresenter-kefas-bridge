@@ -1,6 +1,7 @@
 // bridge.js
 const fs = require('fs');
 const path = require('path');
+const { net } = require('electron');
 
 // Maximum buffer size for stream processing (10MB)
 const MAX_BUFFER_SIZE = 10 * 1024 * 1024;
@@ -98,6 +99,27 @@ function updateConnectionStatus(status, details = '') {
 }
 
 /**
+ * Turns a failed Kefas response into a short, readable error detail instead of
+ * dumping a whole HTML page into the status line and log.
+ * @param {Response} res - The failed response
+ * @param {string} body - The response body text
+ * @returns {string} A short description of the error
+ */
+function describeKefasError(res, body) {
+  if (res.headers.get('cf-mitigated') === 'challenge' || /<title>Just a moment\.\.\.<\/title>/i.test(body)) {
+    return 'blocked by Cloudflare bot protection (challenge page)';
+  }
+  try {
+    const parsed = JSON.parse(body);
+    if (parsed && typeof parsed.message === 'string') return parsed.message;
+  } catch {
+    // Not JSON (for example an HTML error page)
+  }
+  if (/^\s*</.test(body)) return res.statusText || 'HTML error page';
+  return body.substring(0, 300) || res.statusText;
+}
+
+/**
  * Sends lyric content to the Kefas API
  * @param {string} content - The lyric content to send
  * @param {boolean} isFromNotes - Whether the content is from notes (uses alternate language)
@@ -117,11 +139,15 @@ async function sendToKefas(content, isFromNotes = false) {
   writeDebugLog(`[SEND] Sending to Kefas - length: ${content.length} chars, language: ${language}, from notes: ${isFromNotes}`);
   writeDebugLog(`[SEND] Content: "${content.substring(0, 200)}${content.length > 200 ? '...' : ''}"`);
   const startTime = Date.now();
-  const res = await fetch(url, {
+  // Kefas sits behind Cloudflare bot protection, which answers Node's fetch
+  // with a 403 "Just a moment..." challenge page even when the token is valid.
+  // Electron's net.fetch uses Chromium's network stack, which Cloudflare accepts.
+  const res = await net.fetch(url, {
     method: 'POST',
     headers: {
       'Authorization': `Bearer ${kefasToken}`,
       'Content-Type': 'application/json',
+      'Accept': 'application/json',
     },
     body: JSON.stringify({ content, language }),
   });
@@ -130,8 +156,8 @@ async function sendToKefas(content, isFromNotes = false) {
   writeDebugLog(`[SEND] Kefas response: ${res.status} (${duration}ms)`);
 
   if (!res.ok) {
-    const error = await res.text().catch(() => '');
-    throw new Error(`Kefas API error ${res.status}: ${error || res.statusText}`);
+    const body = await res.text().catch(() => '');
+    throw new Error(`Kefas API error ${res.status}: ${describeKefasError(res, body)}`);
   }
 
   const json = await res.json();

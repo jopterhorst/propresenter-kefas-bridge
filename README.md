@@ -203,6 +203,7 @@ This ensures the app doesn't consume resources trying to connect to an unavailab
 - Check the Activity Log for error messages
 - Check ProPresenter has lyrics on the current slide
 - Verify the connection indicator is green
+- `Kefas API error 403` with a "Just a moment..." page in the log means Kefas's Cloudflare protection is blocking the request. Kefas added Cloudflare in December 2026; update to 2026.12.0 or newer, which sends requests through Chromium's network stack so they get through
 
 ### "Bridge API not available"
 - Restart the app
@@ -265,4 +266,4 @@ MIT License - See LICENSE file for details
 
 ## Version
 
-Current version: **2026.3.0**
+Current version: **2026.12.0**
