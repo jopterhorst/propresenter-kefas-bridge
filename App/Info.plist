@@ -38,7 +38,7 @@
 		<string>_propresenter._tcp</string>
 	</array>
 	<key>NSHumanReadableCopyright</key>
-	<string>© 2026 Jop ter Horst. MIT License.</string>
+	<string>© 2026 Jop ter Horst. GPL-3.0 License.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Connects to ProPresenter on this Mac or on your network to read the slide that is showing, and finds ProPresenter with Auto-Discover.</string>
 </dict>

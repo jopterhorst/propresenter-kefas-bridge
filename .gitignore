@@ -12,10 +12,5 @@ xcuserdata/
 # Local configuration (signing team)
 Config/Local.xcconfig
 
-# Electron (until it is removed)
-node_modules/
-dist/
-*.log
-
 # macOS
 .DS_Store

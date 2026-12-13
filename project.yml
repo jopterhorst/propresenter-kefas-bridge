@@ -39,7 +39,7 @@ targets:
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
         # Menu bar app: no Dock icon while no window is open (see WindowPresence.swift).
         LSUIElement: true
-        NSHumanReadableCopyright: © 2026 Jop ter Horst. MIT License.
+        NSHumanReadableCopyright: © 2026 Jop ter Horst. GPL-3.0 License.
         # ProPresenter's API is plain http on this Mac or the local network.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
