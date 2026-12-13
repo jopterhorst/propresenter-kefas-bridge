@@ -1,0 +1,8 @@
+// Copy to Config/Local.xcconfig (git-ignored) once an Apple ID is added in
+// Xcode → Settings → Accounts and an "Apple Development" certificate exists
+// (Manage Certificates… → +). The team ID is the certificate's organisational unit:
+//   security find-certificate -c "Apple Development" -p | openssl x509 -noout -subject
+DEVELOPMENT_TEAM = XXXXXXXXXX
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = Apple Development
+PROVISIONING_PROFILE_SPECIFIER =

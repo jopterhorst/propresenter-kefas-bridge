@@ -1,8 +1,21 @@
+# Xcode / XcodeGen
+KefasBridge.xcodeproj/
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Local configuration (signing team)
+Config/Local.xcconfig
+
+# Electron (until it is removed)
 node_modules/
 dist/
-build/
-*.dmg
-*.exe
-*.AppImage
-*.deb
+*.log
+
+# macOS
 .DS_Store

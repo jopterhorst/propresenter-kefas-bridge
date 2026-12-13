@@ -1,0 +1,81 @@
+# XcodeGen spec. Regenerate the project with `xcodegen generate`; KefasBridge.xcodeproj is not checked in.
+name: KefasBridge
+options:
+  bundleIdPrefix: io.github.jopterhorst
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+packages:
+  BridgeKit:
+    path: Packages/BridgeKit
+targets:
+  KefasBridge:
+    type: application
+    platform: macOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+        excludes: ["AppIcon.icon"]
+      # The app icon is an Icon Composer document: one file to Xcode, not a folder of sources.
+      - path: App/Resources/AppIcon.icon
+        type: file
+        buildPhase: resources
+    dependencies:
+      - package: BridgeKit
+        product: BridgeCore
+      - package: BridgeKit
+        product: BridgeKit
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: ProPresenter Kefas Bridge
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        # Menu bar app: no Dock icon while no window is open (see WindowPresence.swift).
+        LSUIElement: true
+        NSHumanReadableCopyright: © 2026 Jop ter Horst. MIT License.
+        # ProPresenter's API is plain http on this Mac or the local network.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSLocalNetworkUsageDescription: Connects to ProPresenter on this Mac or on your network to read the slide that is showing, and finds ProPresenter with Auto-Discover.
+        # Keep in sync with ProPresenterDiscovery.bonjourTypes.
+        NSBonjourServices: [_pro7._tcp, _propresenter7._tcp, _propresenter._tcp]
+    entitlements:
+      path: App/KefasBridge.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        # Export Log… writes where the user chooses.
+        com.apple.security.files.user-selected.read-write: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.jopterhorst.ProPresenterKefasBridge
+        PRODUCT_NAME: KefasBridge
+        MARKETING_VERSION: "2026.12.1"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+      configs:
+        # No debugger entitlement (get-task-allow) in the build that is handed out.
+        Release:
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+schemes:
+  KefasBridge:
+    build:
+      targets:
+        KefasBridge: all
+    run:
+      config: Debug
+    archive:
+      config: Release

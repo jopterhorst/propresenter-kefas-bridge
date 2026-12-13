@@ -1,0 +1,9 @@
+// Signing defaults that work without an Apple ID in Xcode ("Sign to Run Locally").
+// With ad-hoc signing macOS asks for Keychain access again after every rebuild; add a team
+// in Config/Local.xcconfig (copy Local.xcconfig.example) to get a stable signature.
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+
+// Optional, git-ignored. Overrides the three settings above.
+#include? "Local.xcconfig"
