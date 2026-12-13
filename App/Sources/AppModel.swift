@@ -23,6 +23,14 @@ final class AppModel {
         self.discovery = discovery
     }
 
+    /// The real app, or with `-demo` (debug builds) scripted ProPresenter and Kefas.
+    static func make() -> AppModel {
+        #if DEBUG
+        if Demo.isRequested { return Demo.makeModel() }
+        #endif
+        return live()
+    }
+
     static func live() -> AppModel {
         let service = Bundle.main.bundleIdentifier ?? "io.github.jopterhorst.ProPresenterKefasBridge"
         return AppModel(
@@ -67,6 +75,9 @@ final class AppModel {
     /// Export Log… from the menu: the main window shows the save panel.
     var showsLogExporter = false
 
+    /// The Settings tab that is showing.
+    var settingsTab: SettingsTab = .kefas
+
     func restart() {
         stop()
         start()
@@ -106,6 +117,10 @@ final class AppModel {
             start()
         }
     }
+}
+
+enum SettingsTab: Hashable {
+    case kefas, proPresenter, notes, general
 }
 
 /// Open at Login, through the system's login items.

@@ -10,6 +10,12 @@ public struct KefasReceipt: Sendable, Equatable {
     public let status: Int
     public let duration: Duration
     public let body: String
+
+    public init(status: Int, duration: Duration, body: String) {
+        self.status = status
+        self.duration = duration
+        self.body = body
+    }
 }
 
 /// `POST /api/public/meetings/live/messages` on web.kefas.app.

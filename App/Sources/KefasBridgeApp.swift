@@ -4,7 +4,7 @@ import SwiftUI
 @main
 struct KefasBridgeApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @State private var model = AppModel.live()
+    @State private var model = AppModel.make()
 
     var body: some Scene {
         Window("ProPresenter Kefas Bridge", id: WindowID.main) {

@@ -8,6 +8,7 @@ struct MenuBarLabel: View {
     @Environment(AppModel.self) private var model
     @Environment(BridgeController.self) private var bridge
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.openSettings) private var openSettings
 
     var body: some View {
         let style = StatusStyle(bridge.state)
@@ -25,6 +26,11 @@ struct MenuBarLabel: View {
             openWindow(id: WindowID.main)
         }
         model.didLaunch()
+        #if DEBUG
+        if Snapshots.isRequested {
+            Task { await Snapshots.run(model: model, openSettings: openSettings, openWindow: openWindow) }
+        }
+        #endif
     }
 }
 

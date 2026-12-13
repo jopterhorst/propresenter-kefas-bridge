@@ -57,7 +57,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.jopterhorst.ProPresenterKefasBridge
         PRODUCT_NAME: KefasBridge
-        MARKETING_VERSION: "2026.12.1"
+        MARKETING_VERSION: "2026.12.2"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "6.0"
         SWIFT_STRICT_CONCURRENCY: complete

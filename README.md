@@ -6,6 +6,11 @@ you change slides, so people can follow along on their phones.
 It lives in the menu bar: close the window and the bridge keeps running. Native SwiftUI with
 Liquid Glass on macOS 26 (Tahoe), standard materials on macOS 15 (Sequoia).
 
+<p align="center">
+  <img src="docs/screenshots/window-light.png" width="380" alt="The bridge window while live: the state, the lyric Kefas shows now (English, from the slide notes) and the Activity Log">
+  <img src="docs/screenshots/window-dark.png" width="380" alt="The same window in the dark appearance">
+</p>
+
 ## What it does
 
 - **Real time.** Reads ProPresenter's slide stream (no polling) and sends every new lyric to Kefas.
@@ -15,6 +20,10 @@ Liquid Glass on macOS 26 (Tahoe), standard materials on macOS 15 (Sequoia).
 - **Reconnects** when ProPresenter goes away, and stops after the number of attempts you set.
 - **Menu bar item** showing the state, what Kefas shows now, and Start/Stop.
 - **Your token stays in the Keychain**, and is only sent to Kefas.
+
+<p align="center">
+  <img src="docs/screenshots/panel-dark.png" width="320" alt="The menu bar panel: live state, the lyric on Kefas, Stop Bridge, and rows for the window, Settings and Quit">
+</p>
 
 ## Requirements
 
@@ -50,6 +59,11 @@ Settings; the other settings start at their defaults.
    starting with the first one.
 
 Settings apply at once. When you change them while the bridge runs, the app offers to restart it.
+
+<p align="center">
+  <img src="docs/screenshots/settings-propresenter.png" width="440" alt="Settings, ProPresenter tab: host and port, Find ProPresenter with two instances found, and the reconnect settings">
+  <img src="docs/screenshots/settings-notes.png" width="440" alt="Settings, Notes tab: send notes for marked slides, the trigger and the notes language">
+</p>
 
 ## Settings
 
@@ -119,6 +133,11 @@ Scripts/build-app.sh                  # → build/ProPresenter Kefas Bridge.app
 Scripts/build-app.sh --zip            # also the release zip
 swift test --package-path Packages/BridgeKit
 ```
+
+**Screenshots:** `Scripts/snapshots.sh` builds a debug copy with demo data (a scripted
+ProPresenter and Kefas, a made-up token, its own settings) that photographs its own windows into
+`docs/screenshots`. Allow that copy once under **System Settings › Privacy & Security › Screen &
+System Audio Recording**; without it the pictures miss the glass.
 
 For development run `xcodegen generate` and open `KefasBridge.xcodeproj`. Launch with
 `-forceMaterialFallback` to see the macOS 15 look (no Liquid Glass) on macOS 26.

@@ -45,13 +45,9 @@ struct MainWindowView: View {
         ToolbarItem(placement: .primaryAction) {
             StartStopButton()
         }
-        ToolbarItemGroup(placement: .automatic) {
-            Button("Export Log…", systemImage: "square.and.arrow.up") {
-                model.showsLogExporter = true
-            }
-            .help("Save the Activity Log as a text file")
-            .disabled(bridge.log.isEmpty)
-
+        // Export Log lives in the Activity menu and under Bridge › Export Log (⌘⇧E): with it here
+        // the toolbar no longer fits the window and macOS hides items behind ».
+        ToolbarItem(placement: .automatic) {
             Button("Settings", systemImage: "gearshape") {
                 openSettings()
             }

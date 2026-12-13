@@ -8,11 +8,12 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        TabView {
-            Tab("Kefas", systemImage: "text.bubble") { KefasSettings() }
-            Tab("ProPresenter", systemImage: "play.display") { ProPresenterSettings() }
-            Tab("Notes", systemImage: "note.text") { NotesSettings() }
-            Tab("General", systemImage: "gearshape") { GeneralSettings() }
+        @Bindable var model = model
+        TabView(selection: $model.settingsTab) {
+            Tab("Kefas", systemImage: "text.bubble", value: SettingsTab.kefas) { KefasSettings() }
+            Tab("ProPresenter", systemImage: "play.display", value: SettingsTab.proPresenter) { ProPresenterSettings() }
+            Tab("Notes", systemImage: "note.text", value: SettingsTab.notes) { NotesSettings() }
+            Tab("General", systemImage: "gearshape", value: SettingsTab.general) { GeneralSettings() }
         }
         .frame(width: 520)
         .safeAreaInset(edge: .bottom) {
@@ -46,7 +47,6 @@ private struct KefasSettings: View {
                     }
                     .textContentType(.password)
                     .autocorrectionDisabled()
-                    .font(.body.monospaced())
 
                     Button(revealsToken ? "Hide Token" : "Show Token", systemImage: revealsToken ? "eye.slash" : "eye") {
                         revealsToken.toggle()
@@ -74,7 +74,7 @@ private struct KefasSettings: View {
             }
         }
         .formStyle(.grouped)
-        .frame(height: 330)
+        .frame(height: 300)
     }
 }
 
@@ -197,7 +197,7 @@ private struct NotesSettings: View {
             .disabled(!preferences.settings.useNotes)
         }
         .formStyle(.grouped)
-        .frame(height: 330)
+        .frame(height: 250)
     }
 }
 
@@ -231,7 +231,7 @@ private struct GeneralSettings: View {
             }
         }
         .formStyle(.grouped)
-        .frame(height: 300)
+        .frame(height: 270)
         .onAppear { openAtLogin = LaunchAtLogin.isEnabled }
     }
 
